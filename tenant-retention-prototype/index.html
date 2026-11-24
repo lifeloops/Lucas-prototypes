@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Tenant Retention</title>
+  <meta name="description" content="Three concepts for a Lucas tenant retention feature: repeat and unresolved issues as the risk signal, turnover avoided as the result. Sample data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <img class="logo" src="lockup.svg" alt="Lucas">
+    <span class="product-label">Tenant retention <span class="muted">· concepts</span></span>
+    <div class="header-spacer"></div>
+    <span class="chip round hide-sm">${BUILDING}</span>
+    <button type="button" class="btn btn-sm btn-ghost" id="toggleTheme" aria-label="Switch light or dark theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+  <main class="r-stage">
+    <section class="brief">
+      <p class="subhead" style="margin:0">The idea</p>
+      <p>Tenants who live with a repeat or unresolved repair are the ones who leave. Lucas already knows who they are from work-order history, without asking the tenant anything. The property manager works the list; the owner sees what keeping them saved.</p>
+    </section>
+    <nav class="picker" id="picker" aria-label="Concepts"></nav>
+    <div id="stage"></div>
+  </main>
+  <p class="proto-foot">Prototype · LUCAS, 301 W 45th St · tenants, rents, dates and dollar figures are sample data. Turnover cost assumptions are editable placeholders.</p>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script>document.querySelector('.hide-sm').textContent = BUILDING.name + ' · ' + BUILDING.address + ' · ' + BUILDING.units + ' units';</script>
+  <script src="app.js"></script>
+</body>
+</html>
