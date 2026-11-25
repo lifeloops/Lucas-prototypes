@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome Page Iterations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #faf7f4; --card: #fff; --fg: #2a2320; --muted: #6e625b; --edge: #e6ddd5; --brand: #a0543c; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1a1513; --card: #241e1b; --fg: #f3eee9; --muted: #b9ac9f; --edge: #3d3531; --brand: #e0a48b; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 Figtree, system-ui, sans-serif; }
+    main { max-width: 1200px; margin: 0 auto; padding: 40px 16px 64px; }
+    h1 { font: 800 30px/1.1 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 6px; }
+    .lede { color: var(--muted); margin: 0 0 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 24px; font-size: 14px; }
+    nav a, .back { color: var(--brand); }
+    section { margin-top: 36px; }
+    h2 { font: 700 20px/1.2 "Plus Jakarta Sans", system-ui, sans-serif; margin: 0 0 4px; }
+    section > p { margin: 0 0 14px; color: var(--muted); max-width: 75ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    figure { margin: 0; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+    figure.wide { grid-column: 1 / -1; }
+    figure a { display: block; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 10px 14px; font-size: 14px; border-top: 1px solid var(--edge); }
+    figcaption b { font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All prototypes</a>
+  <h1>Welcome and Home page iterations</h1>
+  <p class="lede">Three rounds of the first screen owners and property managers see. Click an image to open it full size. Sample data.</p>
+  <nav><a href="#round-3">Round 3 · calmer Home layouts</a><a href="#round-2">Round 2 · letter, briefing, buildings</a><a href="#round-1">Round 1 · first directions</a></nav>
+  <div id="rounds"></div>
+</main>
+<script>
+const ROUNDS = [
+  { id: 'round-3', title: 'Round 3 · calmer Home layouts', note: 'Six PM layouts that keep the greeting, the one-line summary and "For you today", with smaller building boxes. "Today first" became the v6 default.',
+    files: [['overview', 'Overview of all six'], ['1-quiet-list', '1 · Quiet list'], ['2-small-tiles', '2 · Small tiles'], ['3-look-first', '3 · Look first'], ['4-letter', '4 · Letter'], ['5-small-table', '5 · Small table'], ['6-today-first', '6 · Today first'], ['6-today-first-afternoon', '6 · Today first, at 3 pm']] },
+  { id: 'round-2', title: 'Round 2 · letter, briefing, buildings', note: 'Owner morning letter (A), PM briefing (A) and owner buildings (B), two variants each, plus their "all caught up" states.',
+    files: [['overview', 'Overview'], ['a1-owner', 'A1 · Owner letter'], ['a1-owner-caught-up', 'A1 · Owner letter, caught up'], ['a2-owner', 'A2 · Owner letter with snapshot'], ['a1-pm', 'A1 · PM briefing'], ['a2-pm', 'A2 · PM briefing with checklist'], ['a2-pm-caught-up', 'A2 · PM briefing, caught up'], ['b1-owner', 'B1 · Owner buildings'], ['b1-owner-caught-up', 'B1 · Owner buildings, caught up'], ['b2-owner', 'B2 · Owner, month over month']] },
+  { id: 'round-1', title: 'Round 1 · first directions', note: 'Three directions, each for the owner and the PM, after "Needs attention" felt abrasive as a landing page.',
+    files: [['overview', 'Overview'], ['a-owner', 'A · Owner'], ['a-pm', 'A · PM'], ['b-owner', 'B · Owner'], ['b-pm', 'B · PM'], ['c-owner', 'C · Owner'], ['c-pm', 'C · PM']] },
+];
+document.getElementById('rounds').innerHTML = ROUNDS.map(r => `<section id="${r.id}"><h2>${r.title}</h2><p>${r.note}</p><div class="grid">${r.files.map(([f, cap]) =>
+  `<figure class="${f === 'overview' ? 'wide' : ''}"><a href="${r.id}/${f}.png" target="_blank" rel="noopener"><img src="${r.id}/${f}.png" alt="${cap}" loading="lazy"></a><figcaption><b>${cap}</b></figcaption></figure>`).join('')}</div></section>`).join('');
+</script>
+</body>
+</html>

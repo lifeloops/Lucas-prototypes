@@ -1,6 +1,6 @@
 # Lucas portal v3
 
-v3 is v2 with the changes from *Lucas portal v2 research feedback* (`reports/`) applied. It does not replace v2: the parts of v2 that worked stay, and the feedback is built on top of them.
+v3 is v2 with the changes from *Lucas portal v2 research feedback* (`research/v2-research-feedback-report.md`) applied. It does not replace v2: the parts of v2 that worked stay, and the feedback is built on top of them.
 
 Open `index.html`. The header switch moves between the **Owner portal** and the **PM portal**. `owner.html` and `pm.html` open one portal each and share the same saved demo data, so an owner's approval or question shows up in the PM portal. Use **Reset demo data** (sidebar footer) to start over. All buildings, people, vendors, work orders, violations and dollar figures are sample data.
 

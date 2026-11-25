@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Prototypes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #faf7f4; --card: #fff; --fg: #2a2320; --muted: #6e625b; --edge: #e6ddd5; --brand: #a0543c; --chip: #f5dfd5; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1a1513; --card: #241e1b; --fg: #f3eee9; --muted: #b9ac9f; --edge: #3d3531; --brand: #e0a48b; --chip: #562c1f; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 Figtree, system-ui, sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 40px 16px 64px; }
+    h1 { font: 800 32px/1.1 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 6px; }
+    .lede { color: var(--muted); margin: 0 0 32px; }
+    h2 { font: 700 18px/1.2 "Plus Jakarta Sans", system-ui, sans-serif; margin: 32px 0 10px; }
+    ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); }
+    li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 14px 18px; }
+    li + li { border-top: 1px solid var(--edge); }
+    a { color: var(--fg); font-weight: 600; text-decoration-color: var(--edge); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: var(--brand); }
+    li p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 14px; }
+    .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--chip); color: var(--brand); }
+    .also { font-size: 13.5px; font-weight: 400; color: var(--muted); }
+    .also a { font-weight: 500; }
+    footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Lucas prototypes</h1>
+  <p class="lede">Every prototype in this repo, newest first. All buildings, people and dollar figures are sample data.</p>
+
+  <h2>Owner and property manager portal</h2>
+  <ul>
+    <li><a href="owner-pm-portal/v6/">Portal v6</a><span class="tag">Latest</span>
+      <p>Calm Home with six layouts, certification records you can print, Repair speed and Spending that say what their numbers mean, owner and property manager on every building card. <span class="also">Open one side: <a href="owner-pm-portal/v6/owner.html">owner</a> · <a href="owner-pm-portal/v6/pm.html">property manager</a></span></p></li>
+    <li><a href="owner-pm-portal/v6/prototypes/spending/">Spending prototypes</a><span class="tag">Exploring</span>
+      <p>Three versions of the Spending page behind a picker: Ledger, Triage, Burn-up. Switch with keys 1, 2, 3.</p></li>
+    <li><a href="owner-pm-portal/v6/spending-lab.html">Spending lab</a><span class="tag">Exploring</span>
+      <p>Budget ledger, cost review queue, month-end forecast.</p></li>
+    <li><a href="owner-pm-portal/v5/">Portal v5</a><span></span>
+      <p>Seven-entry sidebar (Home, Inbox, Buildings, Maintenance, Spending, Compliance, Settings) and a welcome Home.</p></li>
+    <li><a href="owner-pm-portal/v4/">Portal v4</a><span></span><p>Building-first navigation, building ledger, unit dropdown.</p></li>
+    <li><a href="owner-pm-portal/v3/">Portal v3</a><span></span><p>v2 with the research feedback applied.</p></li>
+    <li><a href="owner-pm-portal/v2/">Portal v2</a><span></span><p>One tab per feature, from the analytics research.</p></li>
+    <li><a href="owner-pm-portal/v1/">Portal v1</a><span></span><p>The first owner and property manager portals.</p></li>
+  </ul>
+
+  <h2>Tenant retention</h2>
+  <ul>
+    <li><a href="tenant-retention/">Tenant retention concepts</a><span></span><p>Four concepts for spotting at-risk tenants and showing what retention saved.</p></li>
+  </ul>
+
+  <h2>Welcome page</h2>
+  <ul>
+    <li><a href="welcome-page/">Welcome and Home iterations</a><span></span><p>Rounds 1 to 3 as images, with an overview sheet for each round.</p></li>
+  </ul>
+
+  <h2>Research</h2>
+  <ul>
+    <li><a href="research/v2-research-feedback-report.md">v2 research feedback report</a><span></span><p>What the research says about v2, and what changed in v3.</p></li>
+    <li><span>v2 research notes</span><span></span><p><a href="research/v2-research-notes/competitor_benchmark.md">Competitor benchmark</a> · <a href="research/v2-research-notes/internal_audit.md">Internal audit</a> · <a href="research/v2-research-notes/nyc_compliance_facts.md">NYC compliance facts</a> · <a href="research/v2-research-notes/workflow_ux_norms.md">Workflow and UX norms</a></p></li>
+  </ul>
+
+  <footer>Each folder has a README with what changed and how numbers are defined. To open these in the Claude app, use the preview list (from <code>.claude/launch.json</code>).</footer>
+</main>
+</body>
+</html>
