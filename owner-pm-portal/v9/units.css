@@ -1,0 +1,51 @@
+/* Units · the unit list with a preview of each unit, its tenant and its work orders */
+.upick { position: relative; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.upick-label { flex: none; }
+.upick-btn { min-width: 320px; min-height: 42px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; color: var(--fg); cursor: pointer; }
+.upick-btn .muted { font-size: 13.5px; }
+.upick.open .upick-btn { border-color: var(--brand-500); }
+.upick-panel { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: min(900px, calc(100vw - 48px)); height: min(560px, 70vh);
+  display: grid; grid-template-columns: 330px minmax(0, 1fr); background: var(--card); border: 1px solid var(--edge); border-radius: 12px; box-shadow: var(--shadow), 0 18px 40px -18px rgba(0,0,0,.35); overflow: hidden; color: var(--fg); }
+.upick-side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--divider); }
+.upick-side .input { margin: 10px; width: auto; }
+.upick-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 8px; }
+.upick-group { position: sticky; top: 0; z-index: 1; padding: 8px 8px 4px; background: var(--card); font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.upick-item { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; padding: 7px 8px; border: 0; border-radius: 8px; background: none; color: var(--fg); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.upick-item b { font-family: var(--font-display); font-size: 15px; letter-spacing: -.01em; }
+.upick-item.on, .upick-item:hover { background: var(--brand-50); }
+.upick-item:focus-visible { outline: 2px solid var(--brand-500); outline-offset: -2px; }
+.upick-who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upick-who small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.upick-marks { display: flex; gap: 4px; }
+.upick-marks .m { font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 5px; }
+.upick-marks .m.warn { background: var(--warning-bg); color: var(--warning-ink); }
+.upick-marks .m.bad { background: var(--danger-bg); color: var(--danger-ink); }
+.upick-empty { padding: 16px 10px; color: var(--muted); }
+.upick-preview { overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px; }
+.upick-hint { height: 100%; display: grid; place-items: center; text-align: center; color: var(--muted); line-height: 1.6; }
+.upick-pvhead { display: flex; align-items: baseline; gap: 10px; }
+.upick-pvhead h3 { margin: 0; font-family: var(--font-display); font-size: 22px; letter-spacing: -.02em; }
+.upick-pv h4 { margin: 18px 0 6px; font-size: 13px; font-weight: 600; }
+.upick-pv h4 .muted { font-weight: 400; }
+.upick-pv > .btn { margin-top: 12px; }
+.upick-wos { list-style: none; margin: 0; padding: 0; }
+.upick-wos li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--divider); font-size: 13.5px; }
+.upick-wos li > span:nth-child(2) { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.upick-wos small { font-size: 12px; color: var(--muted); }
+.upick-wos .mono { font-size: 12px; color: var(--muted); }
+.upick-wos .flag { font-weight: 600; color: var(--warning-ink); }
+/* The unit and its tenant: the preview and the unit's own page share this */
+.ucard-unit { margin: 6px 0 10px; color: var(--fg-2, var(--muted)); font-size: 14px; }
+.ufacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin: 0 0 10px; }
+.ufacts div { min-width: 0; } .ufacts dt { font-size: 12px; color: var(--muted); } .ufacts dd { margin: 2px 0 0; font-size: 14px; }
+.upick-pv .ufacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ucard .card-body { padding-top: 16px; }
+@media (max-width: 760px) {
+  .upick { flex-wrap: wrap; width: 100%; }
+  .upick-btn { min-width: 0; flex: 1; }
+  .upick-panel { position: static; width: 100%; height: auto; grid-template-columns: 1fr; }
+  .upick-side { border-right: 0; border-bottom: 1px solid var(--divider); }
+  .upick-scroll { max-height: 42vh; }
+  .upick-preview { max-height: none; }
+  .ufacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Owner Portal v8</title>
+  <meta name="description" content="Lucas owner and property manager portal, v8: a Rentals section with Returns, Plan (apartment turnovers) and Renting (empty apartments). Sample data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="spending.css">
+  <link rel="stylesheet" href="units.css">
+  <link rel="stylesheet" href="rentals.css">
+</head>
+<body>
+  <header class="site-header">
+    <button class="logo-btn" id="home" aria-label="Lucas home"><img class="logo" src="lockup.svg" alt="Lucas"></button>
+    <div class="role-switch" role="group" aria-label="Portal">
+      <button type="button" data-role="owner" aria-pressed="false">Owner portal</button>
+      <button type="button" data-role="pm" aria-pressed="true">PM portal</button>
+    </div>
+    <div class="header-spacer"></div>
+    <button type="button" class="btn btn-sm toggle-notes" id="toggleNotes" aria-pressed="true" title="Show why each feature is here, from the research">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+      Research notes
+    </button>
+    <button type="button" class="btn btn-sm btn-ghost" id="toggleTheme" aria-label="Switch light or dark theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+  <main class="stage" id="main">
+    <div class="window">
+      <div class="window-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="crumb" id="crumb"></span>
+        <span class="asof">Data as of Mon, Nov 16, 2026 · 9:30 am</span>
+      </div>
+      <div class="app">
+        <nav class="sidebar" id="sidebar" aria-label="Features"></nav>
+        <div class="main" id="views"></div>
+      </div>
+    </div>
+  </main>
+  <p class="proto-foot">Prototype v8 · buildings, people, vendors, work orders, violations and dollar figures are sample data. Benchmarks and penalty ranges are from the research brief.</p>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="certDialog" class="dialog" aria-labelledby="certTitle">
+    <form method="dialog" id="certForm">
+      <h2 id="certTitle">Mark certified</h2>
+      <p class="muted" id="certWhat"></p>
+      <label class="field"><span>HPD confirmation number</span><input class="input" id="certConf" autocomplete="off" placeholder="From HPD after you file, e.g. CC-2611-05102"></label>
+      <label class="check"><input type="checkbox" id="certInv" checked> Invoice attached to the filing</label>
+      <label class="check"><input type="checkbox" id="certPho" checked> Before and after photos attached</label>
+      <p class="foot-note">Filed today by Priya Nair for the owner. A certification record is saved for you and the owner to download.</p>
+      <div class="acts"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn btn-accent" value="save">Mark certified</button></div>
+    </form>
+  </dialog>
+  <div id="recordView" class="record-view" hidden role="dialog" aria-modal="true" aria-label="Certification record">
+    <div class="record-bar"><b>Certification record</b><span class="muted">Use “Save as PDF” in the print dialog to keep a copy.</span><button class="btn btn-accent btn-sm" id="recordPrint">Print or save as PDF</button><button class="btn btn-sm" id="recordClose">Close</button></div>
+    <div class="record-scroll"><article class="record" id="recordSheet"></article></div>
+  </div>
+  <dialog id="noteDialog" class="dialog" aria-labelledby="noteTitle">
+    <form method="dialog" id="noteForm">
+      <h2 id="noteTitle">Explain to the owner</h2>
+      <p class="muted" id="noteTo"></p>
+      <label class="sr-only" for="noteText">Message</label>
+      <textarea class="input" id="noteText" rows="6"></textarea>
+      <p class="foot-note">The numbers are filled in. Add what happened and what you plan to do. It goes to the owner's Questions.</p>
+      <div class="acts"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn btn-accent" value="send">Send to owner</button></div>
+    </form>
+  </dialog>
+  <dialog id="askDialog" class="dialog" aria-labelledby="askTitle">
+    <form method="dialog" id="askForm">
+      <h2 id="askTitle">Ask your property manager</h2>
+      <p class="muted" id="askB"></p>
+      <div class="ask-ref" id="askRef"></div>
+      <label class="sr-only" for="askText">Your question</label>
+      <textarea class="input" id="askText" rows="4" placeholder="What would you like to know?"></textarea>
+      <p class="foot-note">Goes to Priya Nair at S.W. Management, pinned to this item. The reply shows under Questions.</p>
+      <div class="acts"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn btn-accent" value="send">Send question</button></div>
+    </form>
+  </dialog>
+  <script>window.LUCAS_PORTAL = "owner";</script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="units.js"></script>
+  <script src="rentals.js"></script>
+  <script src="spending.js"></script>
+</body>
+</html>

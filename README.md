@@ -11,7 +11,10 @@ Prototypes for the Lucas owner and property manager portals, tenant retention an
 | Preview entry | Port | Opens |
 |---|---|---|
 | `all-prototypes` | 4400 | `index.html`, a page linking every prototype |
-| `portal-v6-latest` | 4406 | `owner-pm-portal/v6/` |
+| `portal-v9-latest` | 4411 | `owner-pm-portal/v9/` |
+| `portal-v8` | 4410 | `owner-pm-portal/v8/` |
+| `portal-v7` | 4409 | `owner-pm-portal/v7/` |
+| `portal-v6` | 4406 | `owner-pm-portal/v6/` |
 | `portal-v6-spending-prototypes` | 4407 | `owner-pm-portal/v6/prototypes/spending/` |
 | `portal-v6-spending-lab` | 4408 | `owner-pm-portal/v6/spending-lab.html` |
 | `portal-v5` … `portal-v1` | 4405 … 4401 | `owner-pm-portal/v5/` … `owner-pm-portal/v1/` |
@@ -22,7 +25,10 @@ Prototypes for the Lucas owner and property manager portals, tenant retention an
 
 ```
 owner-pm-portal/      the owner and property manager portal
-  v6/                 latest; includes the spending lab and spending prototypes
+  v9/                 latest; the resident manager app's look, and the restored Rentals pieces
+  v8/                 Rentals: Returns, Plan and Renting
+  v7/                 the spending lab built into Spending, and the unit list
+  v6/                 includes the spending lab and spending prototypes
   v5/ … v1/           earlier versions
 tenant-retention/     four tenant retention concepts
 welcome-page/         Welcome and Home iterations as images
@@ -35,7 +41,10 @@ Folder names are lowercase with hyphens. Versions are `v1`, `v2`…; rounds are 
 
 | Folder | What it is |
 |---|---|
-| `owner-pm-portal/v6/` | **Latest.** Calm Home with six layouts, one rule for buildings that need a look, certification records (print or PDF), verdicts on Repair speed and Spending, owner and property manager on every building card, phone layout. `owner.html` and `pm.html` open one side each. |
+| `owner-pm-portal/v9/` | **Latest.** v8 in the resident manager app's look (`theme.css`), with what v8 dropped from "Owner Portal, Updated" restored and a Repairs tab. |
+| `owner-pm-portal/v8/` | v7 plus a Rentals section adapted from "Owner Portal, Updated": Returns, Plan (apartment turnovers) and Renting. |
+| `owner-pm-portal/v7/` | v6 with Budget, Forecast and Cost review tabs in Spending (from the Spending lab), and a unit list that previews each unit's tenant and work orders on hover. `owner.html` and `pm.html` open one side each. |
+| `owner-pm-portal/v6/` | Calm Home with six layouts, one rule for buildings that need a look, certification records (print or PDF), verdicts on Repair speed and Spending, owner and property manager on every building card, phone layout. `owner.html` and `pm.html` open one side each. |
 | `owner-pm-portal/v6/spending-lab.html` | Spending lab: budget ledger, cost review queue, month-end forecast. |
 | `owner-pm-portal/v6/prototypes/spending/` | Spending prototypes behind a picker: Ledger, Triage, Burn-up. Switch with keys 1–3. |
 | `owner-pm-portal/v5/` | Seven-entry sidebar (Home, Inbox, Buildings, Maintenance, Spending, Compliance, Settings) and a welcome Home. |

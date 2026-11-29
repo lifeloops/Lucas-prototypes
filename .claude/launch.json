@@ -2,7 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "all-prototypes", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", ".", "4400"], "port": 4400 },
-    { "name": "portal-v6-latest", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v6", "4406"], "port": 4406 },
+    { "name": "portal-v9-latest", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v9", "4411"], "port": 4411 },
+    { "name": "portal-v8", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v8", "4410"], "port": 4410 },
+    { "name": "portal-v7", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v7", "4409"], "port": 4409 },
+    { "name": "portal-v6", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v6", "4406"], "port": 4406 },
     { "name": "portal-v6-spending-prototypes", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v6", "4407", "/prototypes/spending/"], "port": 4407 },
     { "name": "portal-v6-spending-lab", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v6", "4408", "/spending-lab.html"], "port": 4408 },
     { "name": "portal-v5", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "owner-pm-portal/v5", "4405"], "port": 4405 },
