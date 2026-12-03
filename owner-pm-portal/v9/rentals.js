@@ -425,17 +425,23 @@
   document.addEventListener('input', e => { const k = { 'rr-hours': 'hours', 'rr-rate': 'rate', 'rr-compare': 'compare' }[e.target.id]; if (!k) return; R[k] = e.target.value; render(); refocus(e.target.id); });
 
   /* ================= links ================= */
-  /* The page lives in the address: #plan, #plan/lucas|2K, #renting/gc|6A, #building/lucas, #money … so a view can be linked to. */
+  /* The page lives in the address as a plain name, so a view can be linked to and shared:
+     #plan, #plan-lucas-2K, #renting-gc-6A, #building-lucas, #money, #setup (Settings: claude.ai keeps #settings for itself).
+     Only letters, digits and hyphens, which is all a shared claude.ai link carries. */
   const HASH0 = location.hash; let routed = false;
+  const NAME_OUT = { settings: 'setup' }, NAME_IN = { setup: 'settings' };
+  const safe = s => /^[A-Za-z0-9-]+$/.test(s);
   window.syncHash = () => { if (!routed) return;
     const arg = state.tab === 'building' ? state.building : state.tab === 'plan' ? R.planKey : state.tab === 'renting' ? R.rentKey : null;
-    const h = state.tab ? `#${state.tab}${arg ? '/' + encodeURIComponent(arg) : ''}` : '';
+    const a = arg ? arg.replace('|', '-') : null;
+    const h = state.tab ? `#${NAME_OUT[state.tab] || state.tab}${a && safe(a) ? '-' + a : ''}` : '';
     if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search); };
-  const readHash = h => { const [tab, raw] = h.slice(1).split('/'), arg = raw ? decodeURIComponent(raw) : null;
+  const readHash = h => { const parts = h.slice(1).split('-'), tab = NAME_IN[parts[0]] || parts[0], rest = parts.slice(1);
     if (!tab) { state.tab = null; return; }
-    if (tab === 'building' && arg && BUILDINGS.some(b => b.id === arg)) { state.tab = 'building'; state.building = arg; state.btab = 'overview'; return; }
+    if (tab === 'building' && rest.length && BUILDINGS.some(b => b.id === rest.join('-'))) { state.tab = 'building'; state.building = rest.join('-'); state.btab = 'overview'; return; }
     if (!TABS[tab]) return; state.tab = tab;
-    if (tab === 'plan') R.planKey = arg; if (tab === 'renting') R.rentKey = arg; };
+    const key = rest.length >= 2 ? `${rest[0]}|${rest.slice(1).join('-')}` : null;
+    if (tab === 'plan') R.planKey = key; if (tab === 'renting') R.rentKey = key; };
   addEventListener('DOMContentLoaded', () => { routed = true; if (HASH0) { readHash(HASH0); render(); } else window.syncHash(); });
   addEventListener('hashchange', () => { readHash(location.hash); render(); });
 })();

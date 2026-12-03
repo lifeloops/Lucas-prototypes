@@ -1256,7 +1256,9 @@ document.addEventListener('click', e => {
   if (b.id === 'toggleNotes') { state.notes = !state.notes; store.set('notes', state.notes); render(); return; }
   if (b.id === 'toggleTheme') { state.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', state.theme); applyTheme(); drawCharts(); return; }
   if (b.id === 'home' || 'home' in d) { state.tab = null; render(); return; }
-  if ('reset' in d) { if (confirm('Reset the demo data? Decisions, questions and changes made in this browser are cleared.')) { store.set('data', {}); store.set('reviewed', {}); store.set('plans', null); store.set('renting', {}); location.reload(); } return; }
+  /* Reset asks on the button itself (a second click within 4 seconds): browser confirm boxes don't show inside claude.ai. */
+  if ('reset' in d) { if (b.dataset.armed) { store.set('data', {}); store.set('reviewed', {}); store.set('plans', null); store.set('renting', {}); location.reload(); }
+    else { b.dataset.armed = '1'; b.textContent = 'Click again to reset demo data'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Reset demo data'; } }, 4000); } return; }
   if (d.tab) { go(d.tab); if (d.tab === 'units') $('#unitq')?.focus(); return; }
   if ('unitback' in d) { state.unit = null; render(); return; }
   if ('vendorback' in d) { state.vendor = null; render(); return; }
